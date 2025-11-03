@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Leerplatform — Elektriciteit (Uitgebreid)</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#fff; --accent:#1769ff; --accent2:#2bb673; --muted:#6b7280;
+  --shadow: 0 6px 20px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#0b1220}
+header{background:linear-gradient(90deg,var(--accent),#5ec1ff);color:#fff;padding:20px}
+.wrap{max-width:1150px;margin:18px auto;padding:0 18px}
+.header-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}
+.top-nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18);color:#fff}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+h2{margin:0;font-size:16px}
+.small{font-size:13px;color:var(--muted)}
+.summary p{margin:.35rem 0;color:#233045;line-height:1.5}
+.flashcard{min-height:120px;display:flex;align-items:center;justify-content:center;font-size:18px;padding:16px;border-radius:10px;border:1px dashed #e6eefc;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center}
+.controls-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quiz-list{display:grid;gap:12px}
+.question{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #eef6ff}
+label{display:block;margin:6px 0;padding:8px;border-radius:8px;background:#fff;border:1px solid #f1f5f9;cursor:pointer}
+input[type="radio"], input[type="checkbox"]{margin-right:8px}
+.glossary-list{max-height:320px;overflow:auto;padding-top:8px}
+.term{padding:10px;border-radius:8px;border:1px solid #eef6ff;margin-bottom:8px;background:#fff}
+.right-col .card{position:sticky;top:18px}
+.footer{max-width:1150px;margin:12px auto;padding:10px 18px;color:var(--muted);font-size:13px;text-align:center}
+.row{display:flex;gap:12px;align-items:center}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.right-col .card{position:static}}
+.highlight-wrong{border-color:#ffb4b4;background:#fff6f6}
+.explain{padding:10px;border-radius:8px;background:#fbfbfd;border:1px solid #eef2ff;margin-top:8px}
+.progress-bar{height:10px;background:#eef6ff;border-radius:8px;overflow:hidden}
+.progress-inner{height:100%;background:var(--accent2);width:0%}
+select{padding:8px;border-radius:8px;border:1px solid #eef2ff}
+.badge{background:#eef6ff;color:var(--accent);padding:4px 8px;border-radius:999px;font-weight:600}
+.smallmuted{font-size:13px;color:#6b7280}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="header-row">
+      <h1>Leerplatform — Elektriciteit</h1>
+      <div class="top-nav">
+        <button class="btn" id="nav-summary">Samenvatting</button>
+        <button class="btn" id="nav-flash">Flashcards</button>
+        <button class="btn" id="nav-quiz">Oefentoets</button>
+        <button class="btn" id="nav-gloss">Begrippenlijst</button>
+        <button class="btn" id="nav-notes">Notities</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div>
+      <!-- SUMMARY -->
+      <section id="summary" class="card">
+        <div class="section-title">
+          <h2>Leerstof — Hoofdlijnen</h2>
+          <div class="small">Formules: <code>P = U × I</code> · <code>E = P × t</code></div>
+        </div>
+        <div class="summary">
+          <h3>1. Elektrische stroom</h3>
+          <p><strong>Stroom</strong> is de beweging van elektrische lading in een gesloten stroomkring. Stroomsterkte (I) wordt gemeten in ampère (A).</p>
+          <p><strong>Serieschakeling</strong> — één route; dezelfde stroom door alle componenten. <strong>Parallelschakeling</strong> — meerdere takken; elke tak heeft eigen stroom; totaal is som van takstromen.</p>
+          <h3>2. Elektriciteit in huis</h3>
+          <p>Huisinstallatie bestaat uit groepenkast, draden, stopcontacten en schakelaars. Bruin = fase (~230 V), blauw = nul, geel/groen = aarde. Groepschakelaars/automaten beschermen tegen overbelasting en kortsluiting.</p>
+          <p><strong>Kortsluiting</strong>: directe verbinding met lage weerstand → stroom stijgt sterk; <strong>Overbelasting</strong>: te veel apparaten op één groep → automatische uitschakeling.</p>
+          <h3>3. Vermogen & Energie</h3>
+          <p><strong>Vermogen P</strong> (W) = spanning (U, V) × stroom (I, A). <strong>Energie E</strong> (kWh) = P (kW) × t (uur).</p>
+          <h3>Praktische tips</h3>
+          <p>Leer begrippen + formules. Oefen door bijv. vragen te maken: wat is P bij 230 V en 2 A? (P = 460 W)</p>
+        </div>
+      </section>
+
+      <!-- FLASHCARDS -->
+      <section id="flash" class="card" style="display:none">
+        <div class="section-title">
+          <h2>Flashcards</h2>
+          <div class="small">Klik op de kaart om te draaien — markeer 'Goed' of 'Opnieuw'. Voortgang wordt opgeslagen.</div>
+        </div>
+        <div id="flashArea">
+          <div class="flashcard" id="flashcard">Laden...</div>
+          <div class="controls-row">
+            <button class="btn" id="prevCard">← Vorige</button>
+            <button class="btn ghost" id="flipCard">Draai</button>
+            <button class="btn" id="nextCard">Volgende →</button>
+            <div style="flex:1"></div>
+            <button class="btn ghost" id="markAgain">Opnieuw</button>
+            <button class="btn" id="markGood">Goed</button>
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <div class="smallmuted" id="srInfo">Voortgang: 0 / 0</div>
+            <div>
+              <button class="btn ghost" id="resetSR">Reset voortgang</button>
+            </div>
+          </div>
+          <div style="margin-top:10px" class="smallmuted">Tip: probeer eerst alle kaarten te leren, markeer 'Goed' zodra je de kaart snel herkent.</div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section id="quiz" class="card" style="display:none">
+        <div class="section-title">
+          <h2>Oefentoets — Uitgebreid</h2>
+          <div class="small">Kies modus en aantal vragen. Je kunt direct oefenen of in toetsmodus afleggen.</div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <label class="small">Modus:
+            <select id="quizMode">
+              <option value="practice">Vrij oefenen (direct feedback)</option>
+              <option value="exam">Toetsmodus — eerst invullen, daarna nakijk</option>
+            </select>
+          </label>
+          <label class="small">Aantal vragen:
+            <select id="quizCount">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="all">Alles</option>
+            </select>
+          </label>
+          <button class="btn" id="startQuiz">Start</button>
+          <button class="btn ghost" id="printQuiz">Print toets</button>
+        </div>
+
+        <div id="quizArea">
+          <div id="quizQuestions" class="quiz-list"></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <button class="btn" id="submitQuiz">Beantwoord / Nakijken</button>
+            <button class="btn ghost" id="newQuiz">Nieuwe selectie</button>
+            <div style="flex:1"></div>
+            <div style="width:220px">
+              <div class="small">Voortgang</div>
+              <div class="progress-bar"><div class="progress-inner" id="quizProgress" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div id="quizResult" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section id="notes" class="card" style="display:none">
+        <div class="section-title">
+          <h2>Notities & Timer</h2>
+          <div class="small">Sla op in je browser; print of exporteer via printknop.</div>
+        </div>
+        <textarea id="notesArea" style="width:100%;height:160px;border-radius:8px;padding:10px;border:1px solid #eef6ff"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+          <button class="btn" id="saveNotes">Opslaan</button>
+          <button class="btn ghost" id="printNotes">Print</button>
+          <div style="flex:1"></div>
+          <div class="small">Timer: <span id="timerValue">00:00:00</span></div>
+          <button class="btn ghost" id="startTimer">Start</button>
+          <button class="btn ghost" id="stopTimer">Stop</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="right-col">
+      <div class="card">
+        <div class="section-title"><h2>Begrippenlijst</h2><div class="small">Snel zoeken</div></div>
+        <input id="glossSearch" placeholder="Zoek begrip..." style="width:100%;padding:8px;border-radius:8px;border:1px solid #eef6ff" />
+        <div class="glossary-list" id="glossList" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="section-title"><h2>Voortgang</h2><div class="small">Opslag in je browser</div></div>
+        <div><strong>Flashcards (geleerd):</strong> <span id="progressSR">0</span> / <span id="totalSR">0</span></div>
+        <div style="margin-top:8px"><strong>Laatste quizscore:</strong> <span id="lastQuiz">—</span></div>
+        <div style="margin-top:12px" class="smallmuted">Je voortgang wordt lokaal opgeslagen (localStorage).</div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="footer">Gemaakt met zorg — gebaseerd op de leerfoto. Formules: P = U × I, E = P × t.</div>
+
+<script>
+/* ================= DATA ================= */
+const flashcards = [
+  {q:"Wat meet je in ampère (A)?", a:"De stroomsterkte (hoeveelheid elektrische lading per seconde)."},
+  {q:"Wat is een gesloten stroomkring?", a:"Een geleidende verbinding waardoor elektrische stroom kan lopen en terugkeert naar de bron."},
+  {q:"Serieschakeling — wat kenmerkt deze?", a:"Componenten achter elkaar; dezelfde stroom loopt door alle onderdelen."},
+  {q:"Parallelschakeling — wat kenmerkt deze?", a:"Meerdere zijkanten; elk onderdeel krijgt zijn eigen stroom; spanning gelijk over takken."},
+  {q:"Formule voor vermogen (P)?", a:"P = U × I (spanning × stroom)."},
+  {q:"Formule voor energie (E)?", a:"E = P × t (vermogen × tijd), vaak uitgedrukt in kWh."},
+  {q:"Wat doet een kWh-meter?", a:"Meet hoeveel elektrische energie over tijd is verbruikt (kWh)."},
+  {q:"Wat is kortsluiting?", a:"Een verbinding met zeer lage weerstand waardoor de stroom sterk kan stijgen."},
+  {q:"Wat is overbelasting?", a:"Te veel apparaten op één groep waardoor de stroom te groot wordt en automaat uitschakelt."},
+  {q:"Wat is de bruine en blauwe draad?", a:"Bruin = fase (230 V), blauw = nul (retour)."},
+  {q:"Waarom is aarding belangrijk?", a:"Zorgt dat lekstroom veilig wordt geleid en beschermt tegen schokken."},
+  {q:"Een apparaat heeft 1000 W en draait 2 uur. Hoeveel energie verbruikt het?", a:"E = P × t = 1 kW × 2 h = 2 kWh."},
+  {q:"Noem één manier om overbelasting te voorkomen.", a:"Verspreid apparaten over verschillende groepen; gebruik geen verlengsnoer voor zware verbruikers."},
+  {q:"Wat gebeurt er als de weerstand toeneemt bij constante spanning?", a:"De stroom daalt (volgens Ohm's wet I = U / R)."},
+  {q:"Wat is een groepenkast?", a:"Centraal punt waar zekeringen/automaten en aansluitingen per groep zitten in huis."},
+  {q:"Wat meet een ampèremeter?", a:"De stroomsterkte in ampère in een stroomkring."},
+  {q:"Wat meet een voltmeter?", a:"Het spanningsverschil tussen twee punten in volt."},
+  {q:"Wat is een zekering of automaat?", a:"Een beveiliging die de stroom uitschakelt bij te hoge stroom om brand/gevaar te voorkomen."},
+  {q:"Wat bedoelen we met 'fase' in een huisinstallatie?", a:"De draad die de spanning levert (bruine draad)."},
+  {q:"Wanneer spreek je van kortsluiting elektrisch gezien?", a:"Als stroom dezelfde spanning volgt via een pad met (bijna) nul weerstand, zonder nuttige belasting."}
+];
+
+const quizBank = [
+  {q:"Wat is de eenheid van stroomsterkte?", choices:["Volt (V)","Ampère (A)","Watt (W)","Ohm (Ω)"], correct:1, explain:"Stroomsterkte wordt gemeten in ampère (A)."},
+  {q:"Formule om vermogen te berekenen:", choices:["P = U ÷ I","P = U × I","P = I × I","P = U + I"], correct:1, explain:"P = U × I: spanning × stroom = vermogen."},
+  {q:"Wat meet de kWh-meter?", choices:["Stroomsterkte","Spanning","Energieverbruik over tijd","Weerstand"], correct:2, explain:"Een kWh-meter meet energieverbruik (kWh) over tijd."},
+  {q:"Wat gebeurt bij een kortsluiting?", choices:["De stroom neemt sterk toe","De spanning neemt sterk toe","Er verandert niets","De weerstand wordt groter"], correct:0, explain:"Kortsluiting geeft doorgaans een grote stroomstoename."},
+  {q:"Bij een parallelschakeling:", choices:["is er maar één route","heeft elke tak zijn eigen stroom","heeft elk component dezelfde stroom","is spanning 0"], correct:1, explain:"In parallelschakeling heeft elke tak zijn eigen stroom."},
+  {q:"Wat is overbelasting?", choices:["Te weinig apparaten aangesloten","Teveel apparaten op één groep","Een beveiliging die uitschakelt","Een speciaal stopcontact"], correct:1, explain:"Overbelasting = teveel apparaten op 1 groep, te hoge stroom."},
+  {q:"Welke draad is meestal de fase in huis?", choices:["Groen-geel","Blauw","Bruin","Zwart"], correct:2, explain:"Bruin is fase (230 V) in Nederlandse kleurcodering."},
+  {q:"Wat is de formule voor energie (E)?", choices:["E = U × I","E = P × t","E = I × t","E = U × t"], correct:1, explain:"E = P × t (vermogen × tijd)."}, 
+  {q:"Een lamp verbruikt 60 W. Hoeveel energie verbruikt hij in 5 uur?", choices:["300 Wh","12 Wh","300 kWh","12 kWh"], correct:0, explain:"60 W × 5 h = 300 Wh = 0.3 kWh."},
+  {q:"Als spanning constant is en weerstand verdubbelt, wat gebeurt er met de stroom?", choices:["Verdubbelt","Halveert","Blijft hetzelfde","Verdrievoudigt"], correct:1, explain:"I = U/R → bij verdubbelde R halveert I."},
+  {q:"Wat is een groepenkast?", choices:["Een type lamp","Een paneel met zekeringen/automaten per groep","Een soort batterij","Een schakelaar"], correct:1, explain:"De groepenkast bevat automaten/zekeringen en verdeelt groepen in huis."},
+  {q:"Wat is nut van aarding?", choices:["Verhoogt spanning","Leidt lekstroom veilig weg","Verlaagt stroomsterkte","Vervangt nul"], correct:1, explain:"Aarding zorgt dat lekstroom naar de aarde wegvloeit, beschermend voor mensen/apparaten."},
+  {q:"Waarom zit er een automaat in een groep?", choices:["Om licht aan te doen","Ter bescherming tegen te hoge stroom","Om spanning te verhogen","Als schakelaar voor TV"], correct:1, explain:"Automaat schakelt uit bij te hoge stroom (overbelasting/kortsluiting)."},
+  {q:"Welke grootheid geeft aan hoeveel energie per seconde gebruikt wordt?", choices:["Energie (E)","Spanning (U)","Vermogen (P)","Stroom (I)"], correct:2, explain:"Vermogen (W) is energie per seconde."},
+  {q:"Als een apparaat 230 V en 2 A gebruikt, wat is zijn vermogen?", choices:["115 W","460 W","46 W","2300 W"], correct:1, explain:"P = U × I = 230 × 2 = 460 W."},
+  {q:"Wat doet een voltmeter?", choices:["Meet stroom","Meet spanning","Meet vermogen","Meet energie"], correct:1, explain:"Een voltmeter meet het spanningsverschil (volt)."},
+  {q:"Wat is een praktische manier om energie te besparen?", choices:["Apparaten altijd aan laten","Efficiënte apparaten gebruiken","Meer verlengsnoeren gebruiken","Alle lichten tegelijk aanzetten"], correct:1, explain:"Efficiënte apparaten gebruiken en onnodig gebruik vermijden bespaart energie."},
+  {q:"Wat betekent 'totaal stroomsterkte' in parallelschakeling?", choices:["Som van de stromen door de takken","Stroom in één tak","Stroom van nul naar aarde","Geen stroom"], correct:0, explain:"De hoofdstroom is de optelsom van alle takstromen."}
+];
+
+/* ================== GLOSSARY ================== */
+const glossary = [
+  {term:"Elektrische stroom", def:"Beweging van elektrische lading door een geleidende verbinding."},
+  {term:"Stroomsterkte (I)", def:"Hoeveelheid lading per seconde (A)."},
+  {term:"Spanning (U)", def:"Verschil in elektrische potentiaal (V)."},
+  {term:"Vermogen (P)", def:"Elektrisch vermogen (W). P = U × I."},
+  {term:"Energie (E)", def:"E = P × t; vaak in kWh."},
+  {term:"Serieschakeling", def:"Componenten achter elkaar — zelfde stroom."},
+  {term:"Parallelschakeling", def:"Meerdere takken — eigen stroom per tak."},
+  {term:"Kortsluiting", def:"Pad met zeer lage weerstand; stroom kan sterk stijgen."},
+  {term:"Overbelasting", def:"Te veel apparaten op één groep; te hoge stroom."},
+  {term:"Kilowattuurmeter", def:"Meet het energieverbruik in kWh."}
+];
+
+/* ================== HELPERS & UI ================== */
+const el = id=>document.getElementById(id);
+function show(view){
+  ['summary','flash','quiz','notes'].forEach(v=> el(v).style.display = (v===view ? '' : 'none'));
+}
+document.getElementById('nav-summary').addEventListener('click', ()=>show('summary'));
+document.getElementById('nav-flash').addEventListener('click', ()=>show('flash'));
+document.getElementById('nav-quiz').addEventListener('click', ()=>show('quiz'));
+document.getElementById('nav-gloss').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}); el('glossSearch').focus(); });
+document.getElementById('nav-notes').addEventListener('click', ()=>show('notes'));
+
+/* ========== GLOSSARY ========== */
+function renderGloss(filter=''){
+  const list = el('glossList'); list.innerHTML='';
+  const f = filter.trim().toLowerCase();
+  glossary.filter(g=>g.term.toLowerCase().includes(f) || g.def.toLowerCase().includes(f))
+    .forEach(g=>{
+      const d = document.createElement('div'); d.className='term';
+      d.innerHTML = `<strong>${g.term}</strong><div class="small">${g.def}</div>`;
+      list.appendChild(d);
+    });
+}
+el('glossSearch').addEventListener('input', e=>renderGloss(e.target.value));
+renderGloss();
+
+/* ========== FLASHCARDS (SR) ========== */
+const SR_KEY = 'elec_flash_sr_v2';
+let sr = JSON.parse(localStorage.getItem(SR_KEY) || 'null') || flashcards.map(_=>({score:0}));
+let cur = 0, showingAnswer=false;
+
+function saveSR(){ localStorage.setItem(SR_KEY, JSON.stringify(sr)); updateSRUI(); }
+function updateSRUI(){ el('srInfo').textContent = `Voortgang: ${sr.filter(s=>s.score>0).length} / ${flashcards.length}`; el('progressSR').textContent = sr.filter(s=>s.score>0).length; el('totalSR').textContent = flashcards.length; }
+function showCard(i){
+  cur = (i!==undefined) ? ( (i+flashcards.length) % flashcards.length ) : cur;
+  const card = flashcards[cur];
+  showingAnswer=false;
+  el('flashcard').textContent = card.q;
+  el('flashcard').dataset.side='q';
+}
+el('flipCard').addEventListener('click', ()=>{ if(showingAnswer){ showCard(cur); } else { el('flashcard').textContent = flashcards[cur].a; showingAnswer=true; el('flashcard').dataset.side='a'; }});
+el('prevCard').addEventListener('click', ()=>{ cur=(cur-1+flashcards.length)%flashcards.length; showCard(cur); });
+el('nextCard').addEventListener('click', ()=>{ cur=(cur+1)%flashcards.length; showCard(cur); });
+el('flashcard').addEventListener('click', ()=> el('flipCard').click());
+el('markGood').addEventListener('click', ()=>{
+  sr[cur].score = Math.min(5,(sr[cur].score||0)+1); saveSR();
+  // next weak
+  let next = sr.findIndex(s=>s.score<3);
+  if(next===-1) next = (cur+1)%flashcards.length;
+  showCard(next);
+});
+el('markAgain').addEventListener('click', ()=>{ sr[cur].score = Math.max(0,(sr[cur].score||0)-1); saveSR(); showCard(cur); });
+el('resetSR').addEventListener('click', ()=>{ if(confirm('Reset alle flashcard scores?')){ sr = flashcards.map(_=>({score:0})); saveSR(); showCard(0); }});
+
+saveSR(); showCard(0);
+
+/* ========== QUIZ ========== */
+let currentQuiz = []; // {id, q, choices, correct, explain, chosen}
+function shuffle(a){ return a.slice().sort(()=>Math.random()-0.5); }
+
+function buildQuiz(selectionCount){
+  const bank = shuffle(quizBank);
+  let chosen = (selectionCount==='all') ? bank : bank.slice(0, selectionCount);
+  currentQuiz = chosen.map((q, idx)=>({id:idx, ...q, chosen:null}));
+}
+
+function renderQuiz(){
+  const container = el('quizQuestions'); container.innerHTML='';
+  currentQuiz.forEach((q, idx)=>{
+    const div = document.createElement('div'); div.className='question';
+    // multiple choice radio
+    let html = `<strong>Vraag ${idx+1}:</strong> ${q.q}<div style="margin-top:8px">`;
+    q.choices.forEach((c,i)=>{
+      html += `<label><input type="radio" name="q${idx}" value="${i}"> ${c}</label>`;
+    });
+    html += `</div>`;
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+  updateProgressBar();
+  el('quizResult').innerHTML = '';
+}
+
+/* Start quiz flow */
+el('startQuiz').addEventListener('click', ()=>{
+  const mode = el('quizMode').value;
+  const cntRaw = el('quizCount').value;
+  const count = (cntRaw==='all') ? 'all' : parseInt(cntRaw,10);
+  buildQuiz(count);
+  renderQuiz();
+  // mode-specific behavior
+  if(mode==='exam'){
+    // lock immediate feedback: enable submit once all answered or user clicks
+    el('submitQuiz').textContent = 'Nakijken (toetsmodus)';
+  } else {
+    el('submitQuiz').textContent = 'Beantwoord (direct feedback)';
+  }
+});
+
+/* Submission / feedback */
+el('submitQuiz').addEventListener('click', ()=>{
+  const mode = el('quizMode').value;
+  // collect answers
+  currentQuiz.forEach((q, idx)=>{
+    const r = document.querySelector(`input[name="q${idx}"]:checked`);
+    q.chosen = r ? parseInt(r.value) : null;
+  });
+
+  if(mode==='practice'){
+    // show per-question feedback immediately
+    let correct = 0;
+    const container = el('quizQuestions');
+    container.childNodes.forEach((node, idx)=>{
+      const q = currentQuiz[idx];
+      const chosen = q.chosen;
+      const correctIdx = q.correct;
+      const ok = (chosen === correctIdx);
+      if(ok) correct++;
+      // visual
+      if(!ok){
+        node.classList.add('highlight-wrong');
+      } else {
+        node.classList.remove('highlight-wrong');
+      }
+      // explanation
+      let expl = node.querySelector('.explain');
+      if(!expl){
+        expl = document.createElement('div'); expl.className='explain';
+        node.appendChild(expl);
+      }
+      expl.innerHTML = `<strong>${ok ? 'Goed' : 'Fout'}</strong> — ${q.explain}`;
+    });
+    const score = Math.round((correct/currentQuiz.length)*100);
+    el('quizResult').innerHTML = `<strong>Score: ${score}%</strong> (${correct}/${currentQuiz.length} goed).`;
+    // save
+    localStorage.setItem('elec_last_quiz', JSON.stringify({score, correct, total:currentQuiz.length, date:Date.now()}));
+    el('lastQuiz').textContent = `${score}% (${correct}/${currentQuiz.length})`;
+  } else {
+    // exam mode: require all answered? not mandatory but we compute
+    let unanswered = currentQuiz.filter(q=>q.chosen===null).length;
+    if(unanswered>0){
+      if(!confirm(`Je hebt ${unanswered} onbeantwoorde vraag(en). Wil je doorgaan met nakijken? (OK = nakijken, Annuleren = terug) `)) return;
+    }
+    let correct = 0;
+    const container = el('quizQuestions');
+    container.childNodes.forEach((node, idx)=>{
+      const q = currentQuiz[idx];
+      const chosen = q.chosen;
+      const correctIdx = q.correct;
+      const ok = (chosen === correctIdx);
+      if(ok) correct++;
+      // show final marking and explanation
+      node.classList.toggle('highlight-wrong', !ok);
+      let expl = node.querySelector('.explain');
+      if(!expl){
+        expl = document.createElement('div'); expl.className='explain';
+        node.appendChild(expl);
+      }
+      let chosenText = (chosen===null) ? '<em>geen antwoord</em>' : q.choices[chosen];
+      expl.innerHTML = `<strong>${ok ? 'Goed' : 'Fout'}</strong> — Jouw antwoord: ${chosenText}. Uitleg: ${q.explain}`;
+    });
+    const score = Math.round((correct/currentQuiz.length)*100);
+    el('quizResult').innerHTML = `<strong>Eindscore: ${score}%</strong> — ${correct}/${currentQuiz.length} goed.`;
+    localStorage.setItem('elec_last_quiz', JSON.stringify({score, correct, total:currentQuiz.length, date:Date.now()}));
+    el('lastQuiz').textContent = `${score}% (${correct}/${currentQuiz.length})`;
+  }
+  updateProgressBar();
+});
+
+el('newQuiz').addEventListener('click', ()=>{
+  el('quizQuestions').innerHTML = '';
+  el('quizResult').innerHTML = '';
+  el('quizProgress').style.width = '0%';
+});
+
+/* progress bar update while answering */
+function updateProgressBar(){
+  const total = currentQuiz.length;
+  const answered = currentQuiz.filter(q=>{
+    const r = document.querySelector(`input[name="q${q.id}"]:checked`);
+    return (r!=null);
+  }).length;
+  const pct = total===0 ? 0 : Math.round((answered/total)*100);
+  el('quizProgress').style.width = pct + '%';
+}
+
+/* delegate click to update progress */
+el('quizQuestions').addEventListener('change', updateProgressBar);
+
+/* Print quiz (simple) */
+el('printQuiz').addEventListener('click', ()=>{ window.print(); });
+
+/* load last quiz score */
+const last = JSON.parse(localStorage.getItem('elec_last_quiz')||'null');
+if(last) el('lastQuiz').textContent = `${last.score}% (${last.correct}/${last.total})`;
+
+/* generate default quiz on load (5 practice) */
+buildQuiz(5);
+renderQuiz();
+
+/* ========== NOTES & TIMER ========== */
+el('notesArea').value = localStorage.getItem('elec_notes') || '';
+el('saveNotes').addEventListener('click', ()=>{ localStorage.setItem('elec_notes', el('notesArea').value); alert('Notities opgeslagen.'); });
+el('printNotes').addEventListener('click', ()=> window.print());
+
+let timerInterval = null;
+let timerSeconds = parseInt(localStorage.getItem('elec_timer')||'0',10) || 0;
+function formatTime(s){ const h=Math.floor(s/3600); const m=Math.floor((s%3600)/60); const sec=s%60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`; }
+function updateTimerUI(){ el('timerValue').textContent = formatTime(timerSeconds); localStorage.setItem('elec_timer', timerSeconds); }
+el('startTimer').addEventListener('click', ()=>{ if(timerInterval) return; timerInterval = setInterval(()=>{ timerSeconds++; updateTimerUI(); }, 1000); });
+el('stopTimer').addEventListener('click', ()=>{ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; localStorage.setItem('elec_timer', timerSeconds); }});
+updateTimerUI();
+
+/* ========== INIT UI ========== */
+show('summary');
+
+/* ========== small accessibility niceties ========== */
+// update progress on any change globally (helpful if questions created later)
+document.addEventListener('change', ()=>{ if(document.activeElement && document.activeElement.name && document.activeElement.name.startsWith('q')) updateProgressBar(); });
+
+</script>
+</body>
+</html>
